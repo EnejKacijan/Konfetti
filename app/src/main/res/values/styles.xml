@@ -1,0 +1,70 @@
+<resources>
+    <color name="purple">#5939CB</color>
+    <color name="ink">#211D38</color>
+    <color name="paper">#FBFAFF</color>
+    <color name="pink">#FF648F</color>
+    <color name="yellow">#FFD454</color>
+    <color name="mint">#52EDBD</color>
+    <color name="blue">#68CFFF</color>
+
+    <style name="Theme.Konfetti" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/purple</item>
+        <item name="colorSecondary">@color/purple</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+    </style>
+
+    <style name="Label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Value" parent="Label">
+        <item name="android:layout_gravity">end</item>
+        <item name="android:textColor">@color/purple</item>
+    </style>
+
+    <style name="Effect" parent="Label">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">76dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/effect</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/effect_text</item>
+        <item name="android:drawableTint">@color/effect_text</item>
+        <item name="android:gravity">center</item>
+        <item name="android:drawablePadding">6dp</item>
+    </style>
+
+    <style name="Swatch">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/swatch</item>
+        <item name="android:checked">true</item>
+        <item name="android:foreground">@drawable/check</item>
+        <item name="android:foregroundGravity">center</item>
+    </style>
+
+    <style name="Control" parent="Widget.MaterialComponents.Slider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginStart">-8dp</item>
+        <item name="android:layout_marginEnd">-8dp</item>
+        <item name="trackColorInactive">#E3DFF3</item>
+        <item name="trackHeight">5dp</item>
+        <item name="thumbRadius">9dp</item>
+        <item name="tickVisible">false</item>
+        <item name="labelBehavior">gone</item>
+    </style>
+</resources>

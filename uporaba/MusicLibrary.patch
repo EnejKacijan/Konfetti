@@ -1,0 +1,96 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 453463d..0d851db 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -37,6 +37,7 @@ android {
+ }
+ 
+ dependencies {
++    implementation("nl.dionsegijn:konfetti-xml:2.2.0")
+     implementation(libs.androidx.activity.ktx)
+     implementation(libs.androidx.appcompat)
+     implementation(libs.androidx.constraintlayout)
+diff --git a/app/src/main/java/com/example/musiclibrary/MainActivity.kt b/app/src/main/java/com/example/musiclibrary/MainActivity.kt
+index fa55cc1..d75560e 100644
+--- a/app/src/main/java/com/example/musiclibrary/MainActivity.kt
++++ b/app/src/main/java/com/example/musiclibrary/MainActivity.kt
+@@ -20,6 +20,10 @@ import com.example.musiclibrary.library.SongObserver
+ import java.util.UUID
+ import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.launch
++import nl.dionsegijn.konfetti.core.Party
++import nl.dionsegijn.konfetti.core.Position
++import nl.dionsegijn.konfetti.core.emitter.Emitter
++import nl.dionsegijn.konfetti.xml.KonfettiView
+ 
+ class MainActivity : AppCompatActivity(), SongObserver {
+     private lateinit var binding: ActivityMainBinding
+@@ -114,6 +118,7 @@ class MainActivity : AppCompatActivity(), SongObserver {
+     }
+ 
+     override fun onStop() {
++        binding.konfettiView.reset()
+         app.removeSongObserver(this)
+         super.onStop()
+     }
+@@ -161,6 +166,7 @@ class MainActivity : AppCompatActivity(), SongObserver {
+                     app.updateSong(song).await()
+                 } else {
+                     app.addSong(song).await()
++                    showConfetti()
+                     true
+                 }
+ 
+@@ -191,6 +197,19 @@ class MainActivity : AppCompatActivity(), SongObserver {
+         }
+     }
+ 
++    private fun showConfetti() {
++        if (KonfettiView.isReduceMotionEnabled(this)) return
++
++        val party = Party(
++            speed = 5f,
++            maxSpeed = 28f,
++            colors = listOf(0x7148FF, 0xFF526C, 0xFFB703, 0x00BFA6),
++            position = Position.Relative(0.5, 0.35),
++            emitter = Emitter(250).max(100)
++        )
++        binding.konfettiView.start(party)
++    }
++
+     private fun deleteSong(song: Song) {
+         lifecycleScope.launch {
+             try {
+diff --git a/app/src/main/res/layout/activity_main.xml b/app/src/main/res/layout/activity_main.xml
+index 663d050..c92a2f8 100644
+--- a/app/src/main/res/layout/activity_main.xml
++++ b/app/src/main/res/layout/activity_main.xml
+@@ -137,4 +137,15 @@
+         app:layout_constraintStart_toStartOf="@id/songRecyclerView"
+         app:layout_constraintTop_toTopOf="@id/songRecyclerView" />
+ 
++    <nl.dionsegijn.konfetti.xml.KonfettiView
++        android:id="@+id/konfettiView"
++        android:layout_width="0dp"
++        android:layout_height="0dp"
++        android:elevation="12dp"
++        android:importantForAccessibility="no"
++        app:layout_constraintBottom_toBottomOf="parent"
++        app:layout_constraintEnd_toEndOf="parent"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintTop_toTopOf="parent" />
++
+ </androidx.constraintlayout.widget.ConstraintLayout>
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+index a19e3da..e234694 100644
+--- a/gradle/libs.versions.toml
++++ b/gradle/libs.versions.toml
+@@ -9,7 +9,7 @@ material = "1.10.0"
+ activityKtx = "1.8.0"
+ constraintlayout = "2.1.4"
+ recyclerview = "1.4.0"
+-jetbrainsKotlinJvm = "2.2.10"
++jetbrainsKotlinJvm = "2.4.21"
+ 
+ [libraries]
+ androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

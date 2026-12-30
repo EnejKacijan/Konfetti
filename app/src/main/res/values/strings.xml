@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Konfetti</string>
+    <string name="reset">Ponastavi</string>
+    <string name="preview">Predogled konfetov</string>
+    <string name="burst">Izbruh</string>
+    <string name="rain">Dež</string>
+    <string name="parade">Parada</string>
+    <string name="stars">Zvezde</string>
+    <string name="colors">Barve</string>
+    <string name="pink">Rožnata</string>
+    <string name="yellow">Rumena</string>
+    <string name="mint">Zelena</string>
+    <string name="blue">Modra</string>
+    <string name="white">Bela</string>
+    <string name="count">Število konfetov</string>
+    <string name="speed">Hitrost</string>
+    <string name="duration">Trajanje izpusta</string>
+    <string name="seconds">%1$.1f s</string>
+    <string name="points">Število krakov</string>
+    <string name="start">Sproži konfete</string>
+    <string name="stop">Ustavi</string>
+    <string name="no_colors">Izberi vsaj eno barvo.</string>
+    <string name="bad_star">Zvezda naj ima od 3 do 12 krakov.</string>
+    <string name="motion_disabled">Animacije so izklopljene v nastavitvah telefona.</string>
+</resources>
